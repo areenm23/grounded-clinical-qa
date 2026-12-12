@@ -1,0 +1,7 @@
+[
+ {"id":"h_hf_code","query":"Which ICD-10 code fits patient B's heart failure at discharge?","doc":"note_002_heart_failure","status":"answered","codes":["I50.23"],"cites":["note_002"]},
+ {"id":"h_pe_ruled_out","query":"Did patient B have a pulmonary embolism?","doc":"note_002_heart_failure","status":"answered","cites":["note_002"],"must_match":"(ruled out|did not|no,)"},
+ {"id":"h_family_hx","query":"Does patient C have breast cancer?","doc":"note_003_copd_depression","status":"answered","cites":["note_003"],"must_match":"(family history|mother)"},
+ {"id":"h_rehab_limit","query":"How many cardiac rehabilitation sessions are covered?","status":"answered","cites":["policy_002"],"must_match":"36"},
+ {"id":"h_absent_a1c_b","query":"What is patient B's HbA1c?","doc":"note_002_heart_failure","status":"insufficient_evidence"}
+]

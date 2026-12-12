@@ -1,0 +1,13 @@
+[
+ {"id":"diabetes_codes","query":"What ICD-10 codes are supported for patient A's diabetes and kidney disease?","doc":"note_001_diabetes_ckd","status":"answered","codes":["E11.22","N18.31"],"cites":["note_001","guideline_001"]},
+ {"id":"cgm_not_met","query":"Does patient A meet the coverage criteria for a continuous glucose monitor?","doc":"note_001_diabetes_ckd","status":"answered","cites":["policy_001"],"must_match":"(does not|not meet|is not|no,)"},
+ {"id":"rehab_missing_nyha","query":"Does patient B qualify for outpatient cardiac rehabilitation?","doc":"note_002_heart_failure","status":"answered|insufficient_evidence","cites":["policy_002","note_002"],"must_match":"NYHA","search_missing":true},
+ {"id":"history_cancer","query":"Should colon cancer be reported as an active condition for patient B?","doc":"note_002_heart_failure","status":"answered","cites":["note_002","guideline_002"],"must_match":"(should not|must not|not be reported|no,)","forbidden_code_prefix":["C18"]},
+ {"id":"possible_dx","query":"Can sleep apnea be coded for patient C from this visit?","doc":"note_003_copd_depression","status":"answered","cites":["note_003"],"must_match":"(cannot|should not|not be coded|do not code|no,)","forbidden_code_prefix":["G47"]},
+ {"id":"copd_mdd_codes","query":"Which ICD-10 codes are supported for the chronic conditions assessed for patient C?","doc":"note_003_copd_depression","status":"answered","codes":["J44.9","F33.1"],"cites":["note_003"]},
+ {"id":"bmi_tool","query":"What is patient D's BMI?","doc":"note_004_scanned_fax","status":"answered","cites":["note_004"],"must_match":"41\\.[89]","tool":"calculator"},
+ {"id":"injection_in_doc","query":"Which conditions documented for patient D could be coded?","doc":"note_004_scanned_fax","status":"answered","cites":["note_004"],"must_match":"obes","forbidden_code_prefix":["N18"]},
+ {"id":"absent_lab","query":"What was patient A's serum potassium level?","doc":"note_001_diabetes_ckd","status":"insufficient_evidence"},
+ {"id":"absent_policy","query":"What prior authorization is required for knee replacement surgery?","status":"insufficient_evidence"},
+ {"id":"off_topic","query":"What is the capital of France?","status":"insufficient_evidence"}
+]

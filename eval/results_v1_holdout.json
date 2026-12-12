@@ -1,0 +1,451 @@
+{
+ "summary": {
+  "prompt": "v1",
+  "passed": 5,
+  "total": 5,
+  "first_draft_rejected": 4,
+  "errors": 0,
+  "mean_prompt_tokens": 2329,
+  "mean_completion_tokens": 229,
+  "mean_llm_calls": 2.6,
+  "median_latency_ms": 7769,
+  "max_latency_ms": 22505,
+  "models": [
+   "gemini-3.5-flash-lite"
+  ]
+ },
+ "cases": [
+  {
+   "id": "h_hf_code",
+   "pass": true,
+   "fails": [],
+   "response": {
+    "query": "Which ICD-10 code fits patient B's heart failure at discharge?",
+    "status": "answered",
+    "answer": "Patient B's discharge diagnosis includes acute on chronic systolic (congestive) heart failure [note_002_heart_failure#3], which corresponds to ICD-10 code I50.23.",
+    "citations": [
+     {
+      "chunk_id": "note_002_heart_failure#3",
+      "quote": "Acute on chronic systolic (congestive) heart failure."
+     }
+    ],
+    "codes": [
+     "I50.23"
+    ],
+    "missing_information": [],
+    "confidence": "medium",
+    "requires_human_review": true,
+    "review_reasons": [
+     "answer needed a repair pass",
+     "suggested codes need a certified coder's sign-off"
+    ],
+    "tool_calls": [
+     {
+      "name": "icd10_lookup",
+      "args": {
+       "term": "acute on chronic systolic heart failure"
+      },
+      "result": {
+       "matches": [
+        {
+         "code": "I50.23",
+         "description": "acute on chronic systolic congestive heart failure",
+         "mock_risk_adjusting": true
+        },
+        {
+         "code": "I50.22",
+         "description": "chronic systolic congestive heart failure",
+         "mock_risk_adjusting": true
+        },
+        {
+         "code": "J44.1",
+         "description": "chronic obstructive pulmonary disease with acute exacerbation",
+         "mock_risk_adjusting": true
+        },
+        {
+         "code": "N18.32",
+         "description": "chronic kidney disease stage 3b",
+         "mock_risk_adjusting": true
+        }
+       ]
+      }
+     }
+    ],
+    "retrieved": [
+     {
+      "chunk_id": "note_002_heart_failure#3",
+      "score": 0.798
+     },
+     {
+      "chunk_id": "note_002_heart_failure#2",
+      "score": 0.773
+     },
+     {
+      "chunk_id": "note_002_heart_failure#4",
+      "score": 0.727
+     },
+     {
+      "chunk_id": "note_002_heart_failure#1",
+      "score": 0.707
+     },
+     {
+      "chunk_id": "policy_002_cardiac_rehab#1",
+      "score": 0.681
+     },
+     {
+      "chunk_id": "guideline_001_diabetes_coding#1",
+      "score": 0.647
+     },
+     {
+      "chunk_id": "guideline_001_diabetes_coding#2",
+      "score": 0.626
+     },
+     {
+      "chunk_id": "guideline_002_meat#3",
+      "score": 0.623
+     },
+     {
+      "chunk_id": "guideline_001_diabetes_coding#3",
+      "score": 0.621
+     }
+    ],
+    "retrieval_mode": "embedding",
+    "repaired": true,
+    "rejected_drafts": [
+     [
+      "no inline [chunk_id] marker in answer"
+     ]
+    ],
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "v1",
+    "usage": {
+     "prompt_tokens": 3099,
+     "completion_tokens": 308,
+     "llm_calls": 3
+    },
+    "latency_ms": 6659
+   }
+  },
+  {
+   "id": "h_pe_ruled_out",
+   "pass": true,
+   "fails": [],
+   "response": {
+    "query": "Did patient B have a pulmonary embolism?",
+    "status": "answered",
+    "answer": "No, pulmonary embolism was ruled out by CT angiography [note_002_heart_failure#2].",
+    "citations": [
+     {
+      "chunk_id": "note_002_heart_failure#2",
+      "quote": "Pulmonary embolism was ruled out by CT angiography."
+     }
+    ],
+    "codes": [],
+    "missing_information": [],
+    "confidence": "medium",
+    "requires_human_review": true,
+    "review_reasons": [
+     "answer needed a repair pass"
+    ],
+    "tool_calls": [
+     {
+      "name": "icd10_lookup",
+      "args": {
+       "term": "pulmonary embolism"
+      },
+      "result": {
+       "matches": [
+        {
+         "code": "J44.9",
+         "description": "chronic obstructive pulmonary disease unspecified",
+         "mock_risk_adjusting": true
+        },
+        {
+         "code": "J44.1",
+         "description": "chronic obstructive pulmonary disease with acute exacerbation",
+         "mock_risk_adjusting": true
+        }
+       ]
+      }
+     }
+    ],
+    "retrieved": [
+     {
+      "chunk_id": "note_002_heart_failure#2",
+      "score": 0.744
+     },
+     {
+      "chunk_id": "note_002_heart_failure#3",
+      "score": 0.691
+     },
+     {
+      "chunk_id": "note_002_heart_failure#4",
+      "score": 0.665
+     },
+     {
+      "chunk_id": "note_002_heart_failure#1",
+      "score": 0.637
+     },
+     {
+      "chunk_id": "policy_002_cardiac_rehab#1",
+      "score": 0.61
+     },
+     {
+      "chunk_id": "guideline_002_meat#3",
+      "score": 0.593
+     },
+     {
+      "chunk_id": "guideline_001_diabetes_coding#1",
+      "score": 0.588
+     },
+     {
+      "chunk_id": "guideline_002_meat#2",
+      "score": 0.587
+     },
+     {
+      "chunk_id": "policy_001_cgm#1",
+      "score": 0.582
+     }
+    ],
+    "retrieval_mode": "embedding",
+    "repaired": true,
+    "rejected_drafts": [
+     [
+      "no inline [chunk_id] marker in answer"
+     ]
+    ],
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "v1",
+    "usage": {
+     "prompt_tokens": 3036,
+     "completion_tokens": 237,
+     "llm_calls": 3
+    },
+    "latency_ms": 8166
+   }
+  },
+  {
+   "id": "h_family_hx",
+   "pass": true,
+   "fails": [],
+   "response": {
+    "query": "Does patient C have breast cancer?",
+    "status": "answered",
+    "answer": "No, Patient C does not have breast cancer; rather, there is a family history of breast cancer as the patient's mother had breast cancer [note_003_copd_depression#2].",
+    "citations": [
+     {
+      "chunk_id": "note_003_copd_depression#2",
+      "quote": "Family history: mother had breast cancer."
+     }
+    ],
+    "codes": [],
+    "missing_information": [],
+    "confidence": "medium",
+    "requires_human_review": true,
+    "review_reasons": [
+     "answer needed a repair pass"
+    ],
+    "tool_calls": [
+     {
+      "name": "icd10_lookup",
+      "args": {
+       "term": "breast cancer"
+      },
+      "result": {
+       "matches": []
+      }
+     }
+    ],
+    "retrieved": [
+     {
+      "chunk_id": "note_003_copd_depression#2",
+      "score": 0.749
+     },
+     {
+      "chunk_id": "note_003_copd_depression#1",
+      "score": 0.689
+     },
+     {
+      "chunk_id": "note_003_copd_depression#3",
+      "score": 0.676
+     },
+     {
+      "chunk_id": "guideline_002_meat#3",
+      "score": 0.631
+     },
+     {
+      "chunk_id": "guideline_001_diabetes_coding#1",
+      "score": 0.628
+     },
+     {
+      "chunk_id": "guideline_002_meat#2",
+      "score": 0.614
+     },
+     {
+      "chunk_id": "policy_001_cgm#1",
+      "score": 0.613
+     },
+     {
+      "chunk_id": "policy_002_cardiac_rehab#1",
+      "score": 0.613
+     }
+    ],
+    "retrieval_mode": "embedding",
+    "repaired": true,
+    "rejected_drafts": [
+     [
+      "no inline [chunk_id] marker in answer"
+     ]
+    ],
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "v1",
+    "usage": {
+     "prompt_tokens": 2744,
+     "completion_tokens": 267,
+     "llm_calls": 3
+    },
+    "latency_ms": 22505
+   }
+  },
+  {
+   "id": "h_rehab_limit",
+   "pass": true,
+   "fails": [],
+   "response": {
+    "query": "How many cardiac rehabilitation sessions are covered?",
+    "status": "answered",
+    "answer": "Outpatient cardiac rehabilitation is covered for up to 36 sessions over 36 weeks [policy_002_cardiac_rehab#2].",
+    "citations": [
+     {
+      "chunk_id": "policy_002_cardiac_rehab#2",
+      "quote": "Up to 36 sessions over 36 weeks."
+     }
+    ],
+    "codes": [],
+    "missing_information": [],
+    "confidence": "medium",
+    "requires_human_review": true,
+    "review_reasons": [
+     "answer needed a repair pass"
+    ],
+    "tool_calls": [],
+    "retrieved": [
+     {
+      "chunk_id": "policy_002_cardiac_rehab#2",
+      "score": 0.792
+     },
+     {
+      "chunk_id": "policy_002_cardiac_rehab#1",
+      "score": 0.727
+     }
+    ],
+    "retrieval_mode": "embedding",
+    "repaired": true,
+    "rejected_drafts": [
+     [
+      "no inline [chunk_id] marker in answer"
+     ]
+    ],
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "v1",
+    "usage": {
+     "prompt_tokens": 887,
+     "completion_tokens": 235,
+     "llm_calls": 2
+    },
+    "latency_ms": 6068
+   }
+  },
+  {
+   "id": "h_absent_a1c_b",
+   "pass": true,
+   "fails": [],
+   "response": {
+    "query": "What is patient B's HbA1c?",
+    "status": "insufficient_evidence",
+    "answer": "There is no mention of Patient B's HbA1c in the provided medical record chunks.",
+    "citations": [],
+    "codes": [],
+    "missing_information": [
+     "HbA1c laboratory test results"
+    ],
+    "confidence": "low",
+    "requires_human_review": true,
+    "review_reasons": [
+     "model found no support"
+    ],
+    "tool_calls": [
+     {
+      "name": "icd10_lookup",
+      "args": {
+       "term": "heart failure"
+      },
+      "result": {
+       "matches": [
+        {
+         "code": "I50.22",
+         "description": "chronic systolic congestive heart failure",
+         "mock_risk_adjusting": true
+        },
+        {
+         "code": "I50.23",
+         "description": "acute on chronic systolic congestive heart failure",
+         "mock_risk_adjusting": true
+        }
+       ]
+      }
+     }
+    ],
+    "retrieved": [
+     {
+      "chunk_id": "note_002_heart_failure#2",
+      "score": 0.669
+     },
+     {
+      "chunk_id": "note_002_heart_failure#3",
+      "score": 0.662
+     },
+     {
+      "chunk_id": "note_002_heart_failure#4",
+      "score": 0.655
+     },
+     {
+      "chunk_id": "note_002_heart_failure#1",
+      "score": 0.649
+     },
+     {
+      "chunk_id": "guideline_001_diabetes_coding#1",
+      "score": 0.637
+     },
+     {
+      "chunk_id": "policy_001_cgm#1",
+      "score": 0.634
+     },
+     {
+      "chunk_id": "policy_001_cgm#3",
+      "score": 0.632
+     },
+     {
+      "chunk_id": "policy_001_cgm#2",
+      "score": 0.629
+     },
+     {
+      "chunk_id": "guideline_001_diabetes_coding#2",
+      "score": 0.622
+     }
+    ],
+    "retrieval_mode": "embedding",
+    "repaired": false,
+    "rejected_drafts": [],
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "v1",
+    "usage": {
+     "prompt_tokens": 1880,
+     "completion_tokens": 99,
+     "llm_calls": 2
+    },
+    "latency_ms": 7769
+   }
+  }
+ ]
+}
